@@ -35,6 +35,7 @@ async function run() {
     await client.connect();
 
     const roomMatesCollection = client.db('roommateDB').collection('roomMates');
+    const userCollection = client.db('roommateDB').collection('users')
 
     app.get('/roomMates', async(req, res)=>{
       const cursor = roomMatesCollection.find();
@@ -78,8 +79,14 @@ async function run() {
       const result = await roomMatesCollection.deleteOne(query);
       res.send(result);
 
+    })
 
-
+    // user related APIs
+    app.post('/users', async(req, res)=>{
+      const userProfile = req.body;
+      console.log(userProfile);
+      const result = await userCollection.insertOne(userProfile);
+      res.send(result);
     })
 
 
