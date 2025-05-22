@@ -59,6 +59,19 @@ async function run() {
 
     })
 
+    app.put('/roomMates/:id', async(req, res)=>{
+      const id = req.params.id;
+      const filter = {_id: new ObjectId(id)}
+      const options = {upsert: true};
+      const updatedRoomMate = req.body;
+      const updatedDoc = {
+        $set: updatedRoomMate
+      }
+
+      const result = await roomMatesCollection.updateOne(filter, updatedDoc, options);
+      res.send(result);
+    })
+
     app.delete('/roomMates/:id', async(req, res) =>{
       const id = req.params.id;
       const query = {_id: new ObjectId(id)}
