@@ -43,6 +43,13 @@ async function run() {
 
     })
 
+    app.get('/roomMates/:id', async(req, res)=>{
+      const id = req.params.id;
+      const query = {_id: new ObjectId(id)}
+      const result = await roomMatesCollection.findOne(query);
+      res.send(result);
+    })
+
     
     app.post('/roomMates', async (req, res) =>{
       const newRoomMate = req.body;
