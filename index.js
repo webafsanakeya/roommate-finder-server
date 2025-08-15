@@ -48,6 +48,25 @@ async function run() {
             res.send(result);
         });
         
+        app.get('/roomMates', async(req, res)=>{
+    // Get the userEmail from the query parameters
+    const userEmail = req.query.userEmail;
+    
+    // Create an empty query object
+    const query = {};
+
+    // If a userEmail is provided in the query, add it to the query object
+    if(userEmail){
+        query.userEmail = userEmail;
+    }
+
+    // Use the dynamic query object to find the documents
+    const cursor = roomMatesCollection.find(query);
+    const result = await cursor.toArray();
+    res.send(result);
+});
+
+
         // This is the new PATCH route to handle the "like" action
         app.patch('/roomMates/:id', async (req, res) => {
             try {
