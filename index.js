@@ -149,18 +149,33 @@ async function run() {
     });
 
     app.patch("/users", async (req, res) => {
-      try {
-        const { email, lastSignInTime } = req.body;
-        const result = await userCollection.updateOne(
-          { email },
-          { $set: { lastSignInTime } }
-        );
-        res.send(result);
-      } catch (error) {
-        console.error("Error updating user:", error);
-        res.status(500).send({ message: "Internal Server Error" });
-      }
-    });
+  try {
+    const { email, name, photo, lastSignInTime } = req.body;
+
+    if (!email) {
+      return res.status(400).send({ message: "Email is required" });
+    }
+
+    const updateDoc = {
+      $set: {
+        name,
+        photo,
+        lastSignInTime,
+      },
+    };
+
+    const result = await userCollection.updateOne(
+      { email },
+      updateDoc,
+      { upsert: true } // ✅ create user if not exists
+    );
+
+    res.send(result);
+  } catch (error) {
+    console.error("Error updating user:", error);
+    res.status(500).send({ message: "Internal Server Error" });
+  }
+});
 
     app.delete("/users/:id", async (req, res) => {
       try {
